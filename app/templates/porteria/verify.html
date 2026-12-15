@@ -59,7 +59,7 @@
                 <div style="display: flex; align-items: center; gap: 10px;">
                     <input type="checkbox" name="equipos_ids" value="{{ equipo.id }}" class="equipo-checkbox" {% if equipo.estado == 'Adentro' %}checked{% endif %} style="width: 18px; height: 18px; accent-color: #39A900;">
                     <span style="font-size: 0.9rem; font-weight: 600; color: var(--text-main);">
-                        {% if equipo.tipo == 'Tablet' %}📱{% elif equipo.tipo == 'Computador' %}💻{% else %}📦{% endif %}
+                        {% if equipo.tipo == 'Tablet' %}<i class="fas fa-tablet-alt" aria-hidden="true"></i>{% elif equipo.tipo == 'Computador' %}<i class="fas fa-laptop" aria-hidden="true"></i>{% else %}<i class="fas fa-box" aria-hidden="true"></i>{% endif %}
                         {{ equipo.nombre }} <small style="opacity: 0.6;">({{ equipo.tipo }})</small>
                     </span>
                 </div>

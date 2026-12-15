@@ -75,7 +75,7 @@ la raíz). Por eso en local **siempre** se usaba el `SECRET_KEY` publicado en el
 
 ## 4. Fotos de perfil e historial de git — COMPLETADO
 
-### 4.0 Decisión final: sin fotos en el repositorio ✅
+### 4.0 Decisión final: sin fotos en el repositorio (hecho)
 
 Se eliminaron **todas** las imágenes rasterizadas del proyecto y se sustituyeron
 por avatares vectoriales por cargo. El repositorio ya no contiene ni una sola
@@ -105,7 +105,7 @@ fotografía, así que el problema no puede repetirse.
   argumentos para simular, con `--aplicar` para hacer los cambios.
 - Verificado en navegador: los 9 avatares renderizan bien a 90 px y a 38 px.
 
-### 4.0.1 Validación facial: de cascadas Haar a YuNet ✅
+### 4.0.1 Validación facial: de cascadas Haar a YuNet (hecho)
 
 La foto de perfil se le muestra al celador en el escáner para que confirme la
 identidad de quien entra, así que tiene que ser un retrato utilizable. Las
@@ -138,7 +138,7 @@ fotos tomadas con un móvil.
 **Pendiente de verificar:** el rechazo de fotos con más de una persona. Esa
 prueba se salta porque no hay una foto de dos personas autorizada.
 
-### 4.1 Optimización de fotos (sigue vigente para las que suban los usuarios) ✅
+### 4.1 Optimización de fotos (sigue vigente para las que suban los usuarios) (hecho)
 - `app/utils/imagenes.py`: toda foto que se sube se reescala a 512 px máx., se
   aplana, se le quitan los metadatos EXIF (llevan coordenadas GPS) y se guarda
   como JPEG progresivo de calidad 82. El nombre es fijo (`user_<id>.jpg`), así
@@ -152,7 +152,7 @@ prueba se salta porque no hay una foto de dos personas autorizada.
   `fetchpriority="high"` en la tarjeta de verificación, que el celador mira al
   instante mientras alguien espera en la puerta.
 
-### 4.2 Purga del historial de git ✅ (falta solo el push)
+### 4.2 Purga del historial de git (hecho; falta solo el push)
 - Respaldos en `repositorio/_respaldo_fotos_porteria2/`:
   - `originales/` — las 24 fotos sin comprimir
   - `porteria-2-ANTES-DE-PURGAR.bundle` — el repositorio completo antes de tocarlo

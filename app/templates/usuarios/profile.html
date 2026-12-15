@@ -227,7 +227,7 @@
                     <div class="device-item glass-card"
                         style="padding: 1.2rem; margin-bottom: 1rem; display: flex; align-items: center; background: rgba(255,255,255,0.3);">
                         <div style="font-size: 1.5rem; margin-right: 1rem;">
-                            {% if equipo.tipo == 'Computador' or equipo.tipo == 'Portátil' %} 💻 {% elif equipo.tipo == 'Tablet' %} 📱 {% else %} 📦 {% endif %}
+                            {% if equipo.tipo == 'Computador' or equipo.tipo == 'Portátil' %} <i class="fas fa-laptop" aria-hidden="true"></i> {% elif equipo.tipo == 'Tablet' %} <i class="fas fa-tablet-alt" aria-hidden="true"></i> {% else %} <i class="fas fa-box" aria-hidden="true"></i> {% endif %}
                         </div>
                         <div class="device-info">
                             <strong>{{ equipo.nombre }}</strong><br>
@@ -268,7 +268,7 @@
                     </div>
                     <div class="floating-group">
                         <select name="tipo" required>
-                            <option value="Computador" selected>💻 Computador</option>
+                            <option value="Computador" selected>Computador</option>
                         </select>
                         <label>Tipo de Equipo</label>
                         <div class="floating-border"></div>
