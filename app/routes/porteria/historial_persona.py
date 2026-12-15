@@ -31,10 +31,13 @@ from ... import db
 from ...models.accesos import Acceso
 from ...models.entidades import Equipo
 from ...models.usuarios import Usuario
-from ...utils import get_colombia_time, parsear_fecha_bd
+from ...utils import get_colombia_time
 from ...utils.asistencia import (
     MARGEN_EMPAREJADO, dias_esperados, emparejar, recortar_al_rango, resumir,
     ventana_exigible,
+)
+from ...utils.historial import (
+    accesos_por_persona, cargos_registrados, primer_acceso_por_persona,
 )
 
 # Ventana por defecto cuando el usuario no elige fechas.
@@ -178,26 +181,6 @@ def _nombres_de_equipos(accesos):
             for e in Equipo.query.filter(Equipo.id.in_(ids)).all()}
 
 
-def _primer_acceso_por_persona(identificadores):
-    """Fecha del primer acceso de cada persona, sin filtrar por el rango.
-
-    Es la mejor aproximacion disponible a la fecha de vinculacion mientras no
-    exista esa columna. Es un agregado: no trae los accesos a memoria.
-    """
-    if not identificadores:
-        return {}
-    filas = (db.session.query(Acceso.referencia_id, db.func.min(Acceso.fecha))
-             .filter(Acceso.referencia_id.in_(identificadores),
-                     Acceso.tipo_referencia == 'Usuario')
-             .group_by(Acceso.referencia_id).all())
-    resultado = {}
-    for identificador, minimo in filas:
-        momento = parsear_fecha_bd(minimo)
-        if momento is not None:
-            resultado[identificador] = momento.date()
-    return resultado
-
-
 def _personas_que_caben(personas, inicio, fin):
     """Separa las personas cuyos accesos caben en MAXIMO_ACCESOS.
 
@@ -205,14 +188,7 @@ def _personas_que_caben(personas, inicio, fin):
     a las ultimas personas --y decirlo-- que traer a todas con la mitad de
     sus accesos: eso les inventaria faltas.
     """
-    identificadores = [p.id for p in personas]
-    conteos = dict(db.session.query(Acceso.referencia_id,
-                                    db.func.count(Acceso.id))
-                   .filter(Acceso.referencia_id.in_(identificadores),
-                           Acceso.tipo_referencia == 'Usuario',
-                           Acceso.fecha >= inicio,
-                           Acceso.fecha <= fin)
-                   .group_by(Acceso.referencia_id).all())
+    conteos = accesos_por_persona([p.id for p in personas], inicio, fin)
 
     analizadas, omitidas, acumulado = [], [], 0
     for persona in personas:
@@ -245,7 +221,7 @@ def construir_historial(personas, fecha_inicio, fecha_fin, solo_habiles=True,
     personas, omitidas = _personas_que_caben(personas, inicio, fin)
     identificadores = [p.id for p in personas]
 
-    primer_acceso = _primer_acceso_por_persona(identificadores)
+    primer_acceso = primer_acceso_por_persona(identificadores)
 
     accesos = (Acceso.query
                .filter(Acceso.referencia_id.in_(identificadores),
@@ -333,9 +309,7 @@ def historial_persona():
     puede_terceros = puede_consultar_a_terceros(current_user)
     cargos = []
     if puede_terceros:
-        cargos = [fila[0] for fila in db.session.query(Usuario.cargo)
-                  .filter(Usuario.cargo.isnot(None))
-                  .distinct().order_by(Usuario.cargo).all() if fila[0]]
+        cargos = cargos_registrados()
 
     return render_template(
         'porteria/historial_persona.html',
