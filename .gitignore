@@ -10,8 +10,7 @@ instance/
 # la carpeta exista tras un clone limpio: si no existe, Docker la crea al montar
 # el volumen y lo hace como root, dejando al usuario del contenedor sin permiso
 # de escritura.
-app/static/uploads/profiles/*
-!app/static/uploads/profiles/.gitkeep
+app/static/uploads/
 
 # Respaldos generados (mismo motivo que arriba para el .gitkeep)
 app/respaldos_mensuales/*
