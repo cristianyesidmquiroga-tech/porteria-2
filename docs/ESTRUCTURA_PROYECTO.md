@@ -78,9 +78,8 @@ porteria-2/
 │   ├── fotos_perfil/                 # ubicación ACTUAL de las fotos de perfil
 │   └── local_dev.sqlite              # base local de desarrollo
 ├── .venv/                            # entorno virtual local (no versionado)
-├── requirements.txt                  # dependencias de producción
-├── requirements-dev.txt              # dependencias de desarrollo/pruebas
-└── run.py                            # punto de entrada
+├── requisitos/                       # requirements.txt (producción) y requirements-dev.txt (desarrollo/pruebas)
+└── app/wsgi.py                       # punto de entrada
 ```
 
 ## Decisiones de estructura que conviene conocer
@@ -104,7 +103,7 @@ porteria-2/
 
 ## Dependencias principales
 
-Ver `requirements.txt` (versiones fijadas). Núcleo: Flask 3, Flask-SQLAlchemy,
+Ver `requisitos/requirements.txt` (versiones fijadas). Núcleo: Flask 3, Flask-SQLAlchemy,
 Flask-Login, Flask-WTF (CSRF), Flask-Limiter, Flask-APScheduler, gunicorn,
 psycopg2, pandas + openpyxl (importación/respaldo Excel), Pillow +
 opencv-python-headless (procesado y validación facial de fotos), dnspython
@@ -113,7 +112,7 @@ opencv-python-headless (procesado y validación facial de fotos), dnspython
 ## Ejecución
 
 - **Desarrollo local:** ver `docs/DESPLIEGUE_Y_OPERACION.md` §7 (entorno
-  `.venv`, `config/.env`, `python run.py`, `python -m pytest tests/`).
+  `.venv`, `config/.env`, `python -m app.wsgi`, `python -m pytest tests/`).
 - **Producción:** contenedor Docker desplegado vía Coolify; la configuración
   vive en las variables de entorno de la plataforma.
 

@@ -4,7 +4,7 @@ set -e
 echo "========================================="
 echo "  Inicializando base de datos..."
 echo "========================================="
-EJECUTAR_TAREAS=false flask --app run.py db upgrade
+EJECUTAR_TAREAS=false flask --app app.wsgi db upgrade
 python scripts/create_admin.py
 
 echo "========================================="
@@ -27,4 +27,4 @@ exec gunicorn \
     --access-logfile - \
     --error-logfile - \
     --forwarded-allow-ips '*' \
-    "run:app"
+    "app.wsgi:app"

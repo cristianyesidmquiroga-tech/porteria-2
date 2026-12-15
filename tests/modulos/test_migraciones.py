@@ -16,7 +16,7 @@ REV_RENOMBRE = '08ded79b3b48'
 
 def flask_db(*args):
     entorno = {**os.environ, 'DATABASE_URL': URL,
-               'FLASK_APP': 'run.py', 'EJECUTAR_TAREAS': 'false'}
+               'FLASK_APP': 'app.wsgi', 'EJECUTAR_TAREAS': 'false'}
     r = subprocess.run([sys.executable, '-m', 'flask', 'db', *args],
                        cwd=RAIZ, env=entorno, capture_output=True, text=True)
     assert r.returncode == 0, r.stderr

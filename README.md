@@ -70,7 +70,7 @@ docker run -d --name porteria-db -e POSTGRES_USER=porteria -e POSTGRES_PASSWORD=
 
 python -m venv .venv
 .venv\Scripts\activate            # Linux/macOS: source .venv/bin/activate
-pip install -r requirements.txt
+pip install -r requisitos/requirements.txt
 
 copy config\.env.example config\.env   # Linux/macOS: cp config/.env.example config/.env
 ```
@@ -79,7 +79,7 @@ Fill in `config/.env`: `SECRET_KEY`, `DATABASE_URL` (`postgresql://porteria:dev@
 
 ```bash
 python scripts/create_admin.py
-python run.py
+python -m app.wsgi
 ```
 
 ## Docker and Coolify
@@ -89,7 +89,7 @@ python run.py
 ## Tests
 
 ```bash
-pip install -r requirements-dev.txt
+pip install -r requisitos/requirements-dev.txt
 pytest
 ```
 
@@ -173,7 +173,7 @@ docker run -d --name porteria-db -e POSTGRES_USER=porteria -e POSTGRES_PASSWORD=
 
 python -m venv .venv
 .venv\Scripts\activate            # Linux/macOS: source .venv/bin/activate
-pip install -r requirements.txt
+pip install -r requisitos/requirements.txt
 
 copy config\.env.example config\.env   # Linux/macOS: cp config/.env.example config/.env
 ```
@@ -182,7 +182,7 @@ Llenar `config/.env`: `SECRET_KEY`, `DATABASE_URL` (`postgresql://porteria:dev@l
 
 ```bash
 python scripts/create_admin.py
-python run.py
+python -m app.wsgi
 ```
 
 ## Docker y Coolify
@@ -192,7 +192,7 @@ python run.py
 ## Pruebas
 
 ```bash
-pip install -r requirements-dev.txt
+pip install -r requisitos/requirements-dev.txt
 pytest
 ```
 
