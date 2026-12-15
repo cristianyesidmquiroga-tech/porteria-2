@@ -44,7 +44,7 @@ Sistema web de control de acceso de un centro de formación, hecho con Flask, Po
   - `porteria/`: panel, escáner, pases, reportes e historial por persona.
   - `usuarios/`: perfil, fotos y su revisión, fichas, asistencia, comunicados, mensajes, ayuda, tutorial y administración de usuarios.
   - `coordinacion/`, `equipos/` y `main/`: ambientes, equipos personales, inicio y política de privacidad.
-- `app/utils/`: código de barras, carnet, captcha, correo, fotos e imágenes, límites de peticiones, respaldos y tareas programadas.
+- `app/utils/`: cálculo de asistencia del historial por persona, código de barras, carnet, captcha, correo, fotos e imágenes, límites de peticiones, respaldos y tareas programadas.
 - `app/templates/`: vistas Jinja2 por área, con `base.html`, `partials/` y páginas de error.
 - `app/static/`: `css/` y `js/` divididos por vista, fuentes, imágenes y librerías en `vendor/`.
 - `migrations/`: Flask-Migrate (Alembic) con sus versiones.
