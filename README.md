@@ -1,6 +1,6 @@
 # Sistema de control de acceso (Flask)
 
-[![CI](https://github.com/cristianyesidmquiroga-tech/porteria-2/actions/workflows/pruebas.yml/badge.svg?branch=main)](https://github.com/cristianyesidmquiroga-tech/porteria-2/actions/workflows/pruebas.yml)
+[![CI](https://github.com/cristianyesidmquiroga-tech/porteria-2/actions/workflows/pruebas.yml/badge.svg?event=pull_request)](https://github.com/cristianyesidmquiroga-tech/porteria-2/actions/workflows/pruebas.yml)
 
 <details>
 <summary><b>Read this in English</b></summary>
@@ -93,7 +93,7 @@ pip install -r requirements-dev.txt
 pytest
 ```
 
-800+ tests run on every push with GitHub Actions against PostgreSQL 16. They are organized three ways: by module, by role (what each profile can and cannot do) and by view (each view with every profile).
+800+ tests run on every pull request with GitHub Actions against PostgreSQL 16. They are organized three ways: by module, by role (what each profile can and cannot do) and by view (each view with every profile).
 
 ## Author
 
@@ -196,7 +196,7 @@ pip install -r requirements-dev.txt
 pytest
 ```
 
-Más de 800 pruebas corren en cada push con GitHub Actions contra PostgreSQL 16. Están organizadas de tres formas: por módulo, por rol (qué puede y qué no puede hacer cada perfil) y por vista (cada vista con todos los perfiles).
+Más de 800 pruebas corren en cada pull request con GitHub Actions contra PostgreSQL 16. Están organizadas de tres formas: por módulo, por rol (qué puede y qué no puede hacer cada perfil) y por vista (cada vista con todos los perfiles).
 
 ## Autor
 
