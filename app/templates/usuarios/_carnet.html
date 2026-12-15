@@ -76,7 +76,7 @@
        sin él los aprendices —el grupo más numeroso— no podrían entrar. #}
     <div class="carnet-of-barras">
         {% if barcode_svg %}
-        <div class="carnet-of-barras-caja">{{ barcode_svg | safe }}</div>
+        <div class="carnet-of-barras-caja">{{ barcode_svg | safe }}</div>{# seguridad-ok: SVG armado en app/utils/barras.py; el texto del documento pasa por _escapar #}
         <span class="carnet-of-barras-texto">{{ usuario.documento }}</span>
         {% else %}
         <p class="carnet-of-bloqueado">

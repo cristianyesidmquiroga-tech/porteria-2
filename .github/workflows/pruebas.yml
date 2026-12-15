@@ -49,13 +49,13 @@ jobs:
           python-version: "3.12"
           cache: pip
           cache-dependency-path: |
-            requirements.txt
-            requirements-dev.txt
+            requisitos/requirements.txt
+            requisitos/requirements-dev.txt
 
       - name: Instalar dependencias
         run: |
           python -m pip install --upgrade pip
-          pip install -r requirements-dev.txt
+          pip install -r requisitos/requirements-dev.txt
 
       - name: Crear la base de las migraciones
         run: PGPASSWORD=pruebas psql -h localhost -U porteria -d porteria_pruebas -c "create database porteria_migraciones"
@@ -64,3 +64,6 @@ jobs:
         env:
           MIGRACIONES_DATABASE_URL: postgresql://porteria:pruebas@localhost:5432/porteria_migraciones
         run: python -m pytest tests -v --maxfail=1
+
+      - name: Pruebas de JavaScript
+        run: node --test tests/js/*.test.mjs

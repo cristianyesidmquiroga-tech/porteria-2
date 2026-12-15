@@ -16,6 +16,7 @@
         if (!origen) return;
         ultimoBotonBarras = boton;
         document.getElementById('titulo-barras').textContent = boton.dataset.titulo || 'Pase de acceso';
+        // seguridad-ok: copia el SVG del código de barras que ya pintó el servidor con texto escapado
         cajaBarras.innerHTML = origen.innerHTML;
         // El SVG llega sin ancho fijo: aquí se estira a todo lo que dé el
         // modal, porque cuanto más ancho es el código más fácil de escanear.

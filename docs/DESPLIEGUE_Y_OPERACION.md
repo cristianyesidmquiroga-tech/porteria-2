@@ -13,7 +13,7 @@ citados son la fuente de verdad si algo cambia).
 
 ## 1. Qué es y cómo corre
 
-- Aplicación Flask (`run.py` → `app/create_app()`), servida por **gunicorn**
+- Aplicación Flask (`app/wsgi.py` → `app/create_app()`), servida por **gunicorn**
   dentro de un contenedor Docker (`docker/Dockerfile`, `docker/entrypoint.sh`).
 - Base de datos **PostgreSQL externa**, conectada por `DATABASE_URL`. El
   `docker-compose.yml` define **un solo servicio** (`web`); no levanta base de
@@ -219,11 +219,11 @@ Configuración completa en `config/.env.example`; implementación en
 ```bash
 # Entorno virtual del repo: .venv
 .venv\Scripts\activate            # Windows
-pip install -r requirements.txt -r requirements-dev.txt
+pip install -r requisitos/requirements.txt -r requisitos/requirements-dev.txt
 
 cp config/.env.example config/.env   # y rellenar valores
 python scripts/create_admin.py
-python run.py
+python -m app.wsgi
 ```
 
 - Pruebas: `python -m pytest tests/` (usan SQLite en memoria vía

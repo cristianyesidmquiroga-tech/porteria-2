@@ -173,6 +173,7 @@ const CSRF_TOKEN = CONFIG_ESCANER.csrf;
                     visitorWarn += `<span style="background: #C62828; color: white; padding: 2px 8px; border-radius: 10px; font-weight: 700; font-size: 0.7rem; animation: pulse 1.5s infinite;">⚠️ TIEMPO EXCEDIDO</span>`;
                 }
                 visitorWarn += `</div>`;
+                // seguridad-ok: aviso con texto y estilos fijos, sin datos del servidor
                 warnBox.innerHTML += visitorWarn;
             }
 
@@ -277,6 +278,7 @@ const CSRF_TOKEN = CONFIG_ESCANER.csrf;
                 `;
             }
 
+            // seguridad-ok: cada dato del servidor pasa por esc(); colores, iconos y textos son fijos
             document.getElementById('res-details').innerHTML = detailsHtml + equiposHtml;
 
             const bEntrada = document.getElementById('btn-entrada');

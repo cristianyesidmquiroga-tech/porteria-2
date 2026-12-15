@@ -12,3 +12,4 @@ scripts/generar_pdfs_*.py
 app/static/uploads/
 app/respaldos_mensuales/
 CODIGOS_DESARROLLO.txt
+!docs/THIRD_PARTY_LICENSES.md

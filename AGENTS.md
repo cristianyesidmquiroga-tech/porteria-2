@@ -4,10 +4,10 @@ Sistema web de control de acceso de un centro de formación, hecho con Flask, Po
 
 ## Comandos
 
-- Instalar: `pip install -r requirements-dev.txt` (Python 3.12).
-- Probar todo: `python -m pytest tests -v --maxfail=1` (obligatorio antes de cada commit). Sin variables usa SQLite en memoria; el CI corre lo mismo contra PostgreSQL 16 con `SECRET_KEY`, `DATABASE_URL`, `COOKIES_SEGURAS=false`, `EJECUTAR_TAREAS=false` y `MIGRACIONES_DATABASE_URL` para la prueba de migraciones.
-- Correr en local: `python scripts/create_admin.py` y luego `python run.py` (escucha en `127.0.0.1:5000`).
-- Migraciones: `flask --app run.py db upgrade`.
+- Instalar: `pip install -r requisitos/requirements-dev.txt` (Python 3.12).
+- Probar todo: `python -m pytest tests -v --maxfail=1` y `node --test tests/js/*.test.mjs` (obligatorio antes de cada commit). Sin variables usa SQLite en memoria; el CI corre lo mismo contra PostgreSQL 16 con `SECRET_KEY`, `DATABASE_URL`, `COOKIES_SEGURAS=false`, `EJECUTAR_TAREAS=false` y `MIGRACIONES_DATABASE_URL` para la prueba de migraciones.
+- Correr en local: `python scripts/create_admin.py` y luego `python -m app.wsgi` (escucha en `127.0.0.1:5000`).
+- Migraciones: `flask --app app.wsgi db upgrade`.
 - Entregar: `node ~/repos/herramientas/skills/git/entregar.js "tipo: descripción" --probar "python -m pytest tests -v --maxfail=1"`.
 
 ## Reglas
@@ -19,7 +19,7 @@ Sistema web de control de acceso de un centro de formación, hecho con Flask, Po
 - Archivos de código de máximo 700 líneas y casi sin comentarios.
 - Todo lo nuevo entra con sus pruebas; una tarea solo se cierra con las pruebas en verde y su salida pegada en el PR.
 - El `.env` real no se sube; cada variable nueva va documentada en `config/.env.example`.
-- Dependencias con versión fija en `requirements.txt`; las de pruebas y manuales van en `requirements-dev.txt`. Actualizarlas solo con aprobación.
+- Dependencias con versión fija en `requisitos/requirements.txt`; las de pruebas y manuales van en `requisitos/requirements-dev.txt`. Actualizarlas solo con aprobación.
 - Los datos personales (documento, correo, fotos, ingresos) se tratan según la Ley 1581 de 2012: lo mínimo necesario, nunca en logs ni en dumps que queden sueltos.
 
 ## Reglas del sistema
@@ -35,7 +35,7 @@ Sistema web de control de acceso de un centro de formación, hecho con Flask, Po
 
 ## Estructura
 
-- `run.py`: punto de entrada; crea la app con `create_app()`.
+- `app/wsgi.py`: punto de entrada; crea la app con `create_app()`.
 - `config/`: clase `Config` (`config.py`) y `.env.example` con cada variable explicada.
 - `app/__init__.py`: fábrica de la app, extensiones y registro de blueprints.
 - `app/models/`: modelos SQLAlchemy (usuarios, accesos, movimientos, entidades, fichas, asistencia, mensajes).
@@ -44,11 +44,11 @@ Sistema web de control de acceso de un centro de formación, hecho con Flask, Po
   - `porteria/`: panel, escáner, pases, reportes e historial por persona.
   - `usuarios/`: perfil, fotos y su revisión, fichas, asistencia, comunicados, mensajes, ayuda, tutorial y administración de usuarios.
   - `coordinacion/`, `equipos/` y `main/`: ambientes, equipos personales, inicio y política de privacidad.
-- `app/utils/`: código de barras, carnet, captcha, correo, fotos e imágenes, límites de peticiones, respaldos y tareas programadas.
+- `app/utils/`: cálculo y consultas del historial por persona (`asistencia.py`, `historial.py`), código de barras, carnet, captcha, correo, fotos e imágenes, límites de peticiones, respaldos y tareas programadas.
 - `app/templates/`: vistas Jinja2 por área, con `base.html`, `partials/` y páginas de error.
 - `app/static/`: `css/` y `js/` divididos por vista, fuentes, imágenes y librerías en `vendor/`.
 - `migrations/`: Flask-Migrate (Alembic) con sus versiones.
 - `scripts/`: crear el administrador, probar el correo, generar carnets y exportar los manuales a PDF.
-- `docker/`: `Dockerfile`, `docker-compose.yml` y `entrypoint.sh` (migra, crea el admin y arranca gunicorn).
+- `docker/`: `Dockerfile` (con su `Dockerfile.dockerignore`), `docker-compose.yml` y `entrypoint.sh` (migra, crea el admin y arranca gunicorn).
 - `tests/`: `modulos/` por módulo, `roles/` por perfil y `vistas/` por vista; `conftest.py` arma la app de pruebas.
 - `docs/`: estructura del proyecto, despliegue y operación, runbook de migraciones y manuales de usuario.
