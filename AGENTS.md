@@ -5,7 +5,7 @@ Sistema web de control de acceso de un centro de formación, hecho con Flask, Po
 ## Comandos
 
 - Instalar: `pip install -r requirements-dev.txt` (Python 3.12).
-- Probar todo: `python -m pytest tests -v --maxfail=1` (obligatorio antes de cada commit). Sin variables usa SQLite en memoria; el CI corre lo mismo contra PostgreSQL 16 con `SECRET_KEY`, `DATABASE_URL`, `COOKIES_SEGURAS=false`, `EJECUTAR_TAREAS=false` y `MIGRACIONES_DATABASE_URL` para la prueba de migraciones.
+- Probar todo: `python -m pytest tests -v --maxfail=1` y `node --test tests/js/*.test.mjs` (obligatorio antes de cada commit). Sin variables usa SQLite en memoria; el CI corre lo mismo contra PostgreSQL 16 con `SECRET_KEY`, `DATABASE_URL`, `COOKIES_SEGURAS=false`, `EJECUTAR_TAREAS=false` y `MIGRACIONES_DATABASE_URL` para la prueba de migraciones.
 - Correr en local: `python scripts/create_admin.py` y luego `python run.py` (escucha en `127.0.0.1:5000`).
 - Migraciones: `flask --app run.py db upgrade`.
 - Entregar: `node ~/repos/herramientas/skills/git/entregar.js "tipo: descripción" --probar "python -m pytest tests -v --maxfail=1"`.

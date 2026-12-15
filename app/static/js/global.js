@@ -166,6 +166,7 @@ document.addEventListener('DOMContentLoaded', () => {
         } finally {
             if (submitBtn && !form.dataset.stayDisabled) {
                 submitBtn.disabled = false;
+                // seguridad-ok: devuelve al botón el mismo HTML propio que tenía antes de enviar
                 submitBtn.innerHTML = originalBtnContent;
             }
         }
@@ -281,6 +282,7 @@ function globalCheckFileSize(input) {
         errorDiv = document.createElement('div');
         errorDiv.className = 'file-size-error';
         errorDiv.style.cssText = 'color: #e74c3c; font-size: 0.8rem; margin-top: 5px; font-weight: 600; display: none;';
+        // seguridad-ok: maxSizeMB es la constante 10; el resto del aviso es fijo
         errorDiv.innerHTML = `<i class="fas fa-exclamation-triangle"></i> ¡Archivo demasiado pesado! Máximo ${maxSizeMB}MB.`;
         input.parentNode.appendChild(errorDiv);
     }
@@ -313,6 +315,7 @@ window.customConfirm = function(title, message, confirmText = 'Si, Eliminar') {
 
         titleEl.textContent = title;
         messageEl.textContent = message;
+        // seguridad-ok: confirmText es un texto fijo de quien llama; nunca dato de usuario
         okBtn.innerHTML = `<i class="fas fa-trash-alt"></i> ${confirmText}`;
 
         modal.style.display = 'flex';

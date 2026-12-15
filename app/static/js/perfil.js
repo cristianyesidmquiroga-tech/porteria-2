@@ -80,6 +80,7 @@ const CFG = document.currentScript.dataset;
             btn.style.background = 'linear-gradient(135deg, #2ecc71, #27ae60)';
             
             setTimeout(() => {
+                // seguridad-ok: devuelve al botón el mismo HTML propio que tenía antes
                 btn.innerHTML = originalText;
                 btn.disabled = false;
                 btn.style.opacity = '1';
@@ -91,6 +92,7 @@ const CFG = document.currentScript.dataset;
             btn.style.background = 'linear-gradient(135deg, #e74c3c, #c0392b)';
             
             setTimeout(() => {
+                // seguridad-ok: devuelve al botón el mismo HTML propio que tenía antes
                 btn.innerHTML = originalText;
                 btn.disabled = false;
                 btn.style.opacity = '1';

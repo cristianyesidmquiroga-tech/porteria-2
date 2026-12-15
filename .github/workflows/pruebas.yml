@@ -64,3 +64,6 @@ jobs:
         env:
           MIGRACIONES_DATABASE_URL: postgresql://porteria:pruebas@localhost:5432/porteria_migraciones
         run: python -m pytest tests -v --maxfail=1
+
+      - name: Pruebas de JavaScript
+        run: node --test tests/js/*.test.mjs
